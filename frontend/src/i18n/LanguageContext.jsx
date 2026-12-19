@@ -1,0 +1,40 @@
+import { createContext, useContext, useEffect, useState } from 'react'
+import { translations } from './translations'
+
+const LanguageContext = createContext(null)
+
+function getInitialLang() {
+  try {
+    const saved = localStorage.getItem('helacare-lang')
+    if (saved === 'en' || saved === 'am') return saved
+  } catch {
+    // storage not available: use default
+  }
+  return 'en'
+}
+
+export function LanguageProvider({ children }) {
+  const [lang, setLang] = useState(getInitialLang)
+
+  useEffect(() => {
+    document.documentElement.lang = lang
+    try {
+      localStorage.setItem('helacare-lang', lang)
+    } catch {
+      // ignore
+    }
+  }, [lang])
+
+  const toggleLang = () => setLang((l) => (l === 'en' ? 'am' : 'en'))
+
+  return (
+    <LanguageContext.Provider value={{ lang, toggleLang, t: translations[lang] }}>
+      {children}
+    </LanguageContext.Provider>
+  )
+}
+
+// eslint-disable-next-line react-refresh/only-export-components
+export function useLang() {
+  return useContext(LanguageContext)
+}

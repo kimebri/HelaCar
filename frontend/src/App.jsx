@@ -8,6 +8,7 @@ import Dashboard from './pages/Dashboard'
 import Hospitals from './pages/Hospitals'
 import Doctors from './pages/Doctors'
 import Book from './pages/Book'
+import Admin from './pages/Admin'
 import ComingSoon from './pages/ComingSoon'
 import './App.css'
 
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="/hospitals" element={<Hospitals />} />
           <Route path="/doctors" element={<Doctors />} />
           <Route path="/book/:id" element={<Book />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<ComingSoon />} />
         </Routes>
       </main>

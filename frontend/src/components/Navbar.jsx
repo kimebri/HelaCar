@@ -30,6 +30,7 @@ export default function Navbar() {
           {user ? (
             <>
               <NavLink to="/dashboard" className={cls} onClick={close}>{t.nav.dashboard}</NavLink>
+              {user.role === 'ADMIN' && <NavLink to="/admin" className={cls} onClick={close}>Admin</NavLink>}
               <button className="btn btn-outline" onClick={() => { logout(); close() }}>{t.nav.logout}</button>
             </>
           ) : (

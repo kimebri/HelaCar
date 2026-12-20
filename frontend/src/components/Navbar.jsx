@@ -5,7 +5,7 @@ import { useLang } from '../i18n/LanguageContext'
 import { useAuth } from '../auth/AuthContext'
 
 export default function Navbar() {
-  const { t, toggleLang } = useLang()
+  const { t, lang, toggleLang } = useLang()
   const { user, logout } = useAuth()
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
@@ -30,6 +30,8 @@ export default function Navbar() {
           {user ? (
             <>
               <NavLink to="/dashboard" className={cls} onClick={close}>{t.nav.dashboard}</NavLink>
+              <NavLink to="/account" className={cls} onClick={close}>{lang === 'am' ? 'መለያ' : 'Account'}</NavLink>
+              {user.role === 'DOCTOR' && <NavLink to="/schedule" className={cls} onClick={close}>{t.sch.link}</NavLink>}
               {user.role === 'ADMIN' && <NavLink to="/admin" className={cls} onClick={close}>Admin</NavLink>}
               <button className="btn btn-outline" onClick={() => { logout(); close() }}>{t.nav.logout}</button>
             </>

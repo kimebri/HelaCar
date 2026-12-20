@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState } from 'react'
 import { translations } from './translations'
+import { extra } from './extra'
 
 const LanguageContext = createContext(null)
 
@@ -26,9 +27,10 @@ export function LanguageProvider({ children }) {
   }, [lang])
 
   const toggleLang = () => setLang((l) => (l === 'en' ? 'am' : 'en'))
+  const t = { ...translations[lang], ...extra[lang] }
 
   return (
-    <LanguageContext.Provider value={{ lang, toggleLang, t: translations[lang] }}>
+    <LanguageContext.Provider value={{ lang, toggleLang, t }}>
       {children}
     </LanguageContext.Provider>
   )

@@ -2,9 +2,11 @@ import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { HeartPulse, Languages, Menu, X } from 'lucide-react'
 import { useLang } from '../i18n/LanguageContext'
+import { useAuth } from '../auth/AuthContext'
 
 export default function Navbar() {
   const { t, toggleLang } = useLang()
+  const { user, logout } = useAuth()
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
   const cls = ({ isActive }) => 'link' + (isActive ? ' active' : '')
@@ -25,8 +27,17 @@ export default function Navbar() {
           <NavLink to="/" end className={cls} onClick={close}>{t.nav.home}</NavLink>
           <NavLink to="/hospitals" className={cls} onClick={close}>{t.nav.hospitals}</NavLink>
           <NavLink to="/doctors" className={cls} onClick={close}>{t.nav.doctors}</NavLink>
-          <NavLink to="/login" className={cls} onClick={close}>{t.nav.login}</NavLink>
-          <Link to="/register" className="btn btn-primary" onClick={close}>{t.nav.register}</Link>
+          {user ? (
+            <>
+              <NavLink to="/dashboard" className={cls} onClick={close}>{t.nav.dashboard}</NavLink>
+              <button className="btn btn-primary" onClick={() => { logout(); close() }}>{t.nav.logout}</button>
+            </>
+          ) : (
+            <>
+              <NavLink to="/login" className={cls} onClick={close}>{t.nav.login}</NavLink>
+              <Link to="/register" className="btn btn-primary" onClick={close}>{t.nav.register}</Link>
+            </>
+          )}
           <button className="lang-btn" onClick={toggleLang}>
             <Languages size={18} /> {t.lang.switchTo}
           </button>

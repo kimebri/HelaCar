@@ -30,7 +30,7 @@ export default function Navbar() {
           {user ? (
             <>
               <NavLink to="/dashboard" className={cls} onClick={close}>{t.nav.dashboard}</NavLink>
-              <button className="btn btn-primary" onClick={() => { logout(); close() }}>{t.nav.logout}</button>
+              <button className="btn btn-outline" onClick={() => { logout(); close() }}>{t.nav.logout}</button>
             </>
           ) : (
             <>
